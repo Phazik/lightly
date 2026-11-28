@@ -1,0 +1,17 @@
+{
+  "name": "Lightly – Kalorienzähler",
+  "short_name": "Lightly",
+  "description": "Kostenloser Kalorienzähler für die Familie: Bedarf berechnen, Mahlzeiten erfassen, Barcodes scannen, Gewicht verfolgen.",
+  "lang": "de",
+  "start_url": "./#heute",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#1d5a3c",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
