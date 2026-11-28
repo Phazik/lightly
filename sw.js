@@ -1,6 +1,6 @@
 /* Lightly – Service Worker: App offline verfügbar machen.
    Bei Änderungen an index.html oder app.js die Versionsnummer erhöhen, damit Handys die neue Fassung laden. */
-const VERSION = 'lightly-v12';
+const VERSION = 'lightly-v13';
 const CORE = ['./', './index.html', './app.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 
 self.addEventListener('install', e => {
@@ -23,7 +23,8 @@ self.addEventListener('fetch', e => {
   e.respondWith((async () => {
     const c = await caches.open(VERSION);
     const fromCache = async () => (await c.match(req, {ignoreSearch: true})) || (req.mode === 'navigate' ? c.match('./index.html') : undefined);
-    const net = fetch(req).then(res => { if (res.ok) c.put(req, res.clone()); return res; });
+    // Fehlerantwort (z. B. 404, weil die Seite abgeschaltet ist) → gespeicherte Fassung statt Fehlerseite
+    const net = fetch(req).then(async res => { if (res.ok) { c.put(req, res.clone()); return res; } return (await fromCache()) || res; });
     net.catch(() => {});
     const slow = new Promise(r => setTimeout(r, 4000)).then(fromCache);
     try {
