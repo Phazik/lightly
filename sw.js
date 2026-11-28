@@ -1,6 +1,6 @@
 /* Lightly – Service Worker: App offline verfügbar machen.
    Bei Änderungen an index.html oder app.js die Versionsnummer erhöhen, damit Handys die neue Fassung laden. */
-const VERSION = 'lightly-v10';
+const VERSION = 'lightly-v12';
 const CORE = ['./', './index.html', './app.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 
 self.addEventListener('install', e => {
